@@ -26,7 +26,7 @@
     "include": [
         "test/specs",
         "test/screenobjects",
-        "wdio.android.conf.ts",
-        "wdio.conf.ts"
+        "config/wdio.android.conf.ts",
+        "config/wdio.conf.ts"
     ]
 }

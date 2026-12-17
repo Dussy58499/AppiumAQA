@@ -15,8 +15,8 @@
     "typescript": "^7.0.2"
   },
   "scripts": {
-    "wdio": "wdio run ./wdio.conf.ts",
-    "test:android": "wdio run ./wdio.android.conf.ts",
+    "wdio": "wdio run ./config/wdio.conf.ts",
+    "test:android": "wdio run ./config/wdio.android.conf.ts",
     "inspector": "appium --use-plugins=inspector --allow-cors"
   }
 }

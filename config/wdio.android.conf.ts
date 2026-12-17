@@ -11,7 +11,7 @@ import { config as baseConfig } from './wdio.conf'
  */
 export const config: WebdriverIO.Config = {
     ...baseConfig,
-    specs: ['./test/specs/app/**/*.ts'],
+    specs: ['../test/specs/**/*.ts'],
     // one device = one session at a time
     maxInstances: 1,
     capabilities: [{
