@@ -4,3 +4,9 @@ allure-report/
 apps/
 *.log
 .env
+
+# BrowserStack service / SDK output
+log/
+logs/
+browserstack.err
+local.log

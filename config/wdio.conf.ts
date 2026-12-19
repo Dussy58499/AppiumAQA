@@ -1,3 +1,5 @@
+import { rmSync } from 'node:fs'
+
 export const config: WebdriverIO.Config = {
     //
     // ====================
@@ -136,7 +138,19 @@ export const config: WebdriverIO.Config = {
     // Test reporter for stdout.
     // The only one supported by default is 'dot'
     // see also: https://webdriver.io/docs/dot-reporter
-    reporters: ['spec',['allure', {outputDir: 'allure-results'}]],
+    reporters: ['spec', ['allure', {
+        outputDir: 'allure-results',
+        // don't log every low-level WebDriver call as a step
+        disableWebdriverStepsReporting: true,
+        // attach screenshots (afterTest takes one for every failed test)
+        disableWebdriverScreenshotsReporting: false,
+        // shown in the report's "Environment" widget
+        reportedEnvironmentVars: {
+            platform: 'Android',
+            // npm script that started the run, e.g. test:android:bs
+            run: process.env.npm_lifecycle_event ?? 'wdio',
+        },
+    }]],
 
     // Options to be passed to Mocha.
     // See the full list at http://mochajs.org/
@@ -158,8 +172,10 @@ export const config: WebdriverIO.Config = {
      * @param {object} config wdio configuration object
      * @param {Array.<Object>} capabilities list of capabilities details
      */
-    // onPrepare: function (config, capabilities) {
-    // },
+    onPrepare: function () {
+        // start every run with empty results, so the report shows only this run
+        rmSync('allure-results', { recursive: true, force: true })
+    },
     /**
      * Gets executed before a worker process is spawned and can be used to initialize specific service
      * for that worker as well as modify runtime environments in an async fashion.
